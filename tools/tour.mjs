@@ -1,0 +1,10 @@
+// node tools/tour.mjs desktop|phone : records a scroll through the page. needs the preview running
+import {createRequire} from 'module';import fs from 'fs';import {execFileSync} from 'child_process';const k=process.argv[2],ph=k=='phone',D=`build/tour_${k}`;fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});setTimeout(()=>{console.log('timeout');process.exit(1)},75000).unref();
+const p=(await import(createRequire(process.cwd()+'/../promo/run.mjs').resolve('puppeteer-core'))).default,b=await p.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']}),g=await b.newPage();
+await g.setViewport(ph?{width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true}:{width:1440,height:810});await g.goto('http://localhost:4400/',{waitUntil:'load'});await new Promise(r=>setTimeout(r,3500));
+const c=await g.createCDPSession(),T=[];c.on('Page.screencastFrame',f=>{const n=`${D}/${String(T.length).padStart(5,'0')}.jpg`;T.push([n,f.metadata.timestamp]);fs.writeFileSync(n,Buffer.from(f.data,'base64'));c.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{})});
+await c.send('Page.startScreencast',{format:'jpeg',quality:85,maxWidth:ph?780:1440,maxHeight:ph?1688:810,everyNthFrame:1});
+await g.evaluate(()=>new Promise(r=>{const H=document.documentElement.scrollHeight-innerHeight,S=36000;let t0;const q=t=>{t0??=t;const x=Math.min(1,Math.max(0,(t-t0-1200)/S));scrollTo({top:H*x,behavior:'instant'});x<1?requestAnimationFrame(q):setTimeout(r,1200)};requestAnimationFrame(q)}));
+await c.send('Page.stopScreencast');b.process().kill('SIGKILL');
+fs.writeFileSync(D+'/l.txt',T.map(([n,t],i)=>`file '${n.split('/').pop()}'\nduration ${((T[i+1]?.[1]??t+.03)-t).toFixed(4)}`).join('\n'));
+execFileSync('ffmpeg',['-v','error','-y','-f','concat','-i',D+'/l.txt','-vf','fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','h264_videotoolbox','-b:v','7M','-pix_fmt','yuv420p','-movflags','+faststart',`build/brainglitch-preview-${k}.mp4`]);console.log(k,'frames',T.length,'seconds',(T.at(-1)[1]-T[0][1]).toFixed(1));process.exit()
