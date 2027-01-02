@@ -1,7 +1,7 @@
 // every word and fact on the site. change text here, then run: npm run build
 export const SITE={url:'https://brainglitch.concordleads.cloud',name:'Brain Glitch',phone:'8801887522849',phoneText:'+880 1887-522849',ig:'https://www.instagram.com/brainglitch.studio/',fb:'https://www.facebook.com/profile.php?id=61568968528855',yt:'https://www.youtube.com/@brainisglitching',date:'2026-12-30',
  title:'Brain Glitch | 3D animation and video editing for Reels and Shorts',
- desc:'Brain Glitch makes realistic 3D animation, first-person films, seamless loops and beat-synced video edits for Reels, Shorts and TikTok. Send your idea on WhatsApp.'};
+ desc:'3D animation, promo videos, reels and Instagram carousels for businesses. Promo videos $45, 15 second reels $25, carousels $15. Order on WhatsApp.'};
 export const FILMS=[
  {id:'goose',slug:'goose-vs-jet-engine',name:'Goose vs. jet engine',kind:'Realistic 3D explainer',sec:64.3,size:'1080 × 1920',fps:60,sound:'Voiceover, music and sound effects',
   short:'Why jet engines have no mesh to keep birds out.',
@@ -37,9 +37,25 @@ export const SERVICES=[
  {id:'first-person',name:'First-person films',see:'run',text:'The viewer falls, runs or flies, and only sees their own hands and feet. No actors and no location are needed, because the whole world is built in 3D.'},
  {id:'loops',name:'Seamless loops',see:'cube',text:'Short, satisfying clips where the end meets the start. They work as posts, ads, stage screens or website backgrounds, with sound that lands on every hit.'},
  {id:'edits',name:'Promos and beat edits',see:'promo',text:'Send your clips, or let us build new ones. We cut them to the beat with giant type behind the subject, motion graphics and an animated logo.'}];
+// prices. was = the same things bought one by one
+export const PRICES=[
+ {id:'promo-video',name:'Promo video',price:45,meta:'30 seconds to 1 minute',text:'An ad built around your business. Script, voiceover and editing are all in the price.'},
+ {id:'reel',name:'Single reel',price:25,meta:'15 seconds',text:'One short, fast reel for a launch, an offer or a new product.'},
+ {id:'reel-bundle',name:'5 reel bundle',price:99,was:125,hot:true,meta:'Five 15 second reels',text:'Enough to keep your page moving, for about $20 a reel.'},
+ {id:'carousel',name:'Instagram carousel',price:15,meta:'7 slides',text:'Slides written and designed for your business, made to be swiped, saved and shared.'}];
+export const PLANS=[
+ {id:'monthly-starter',name:'Monthly Starter',price:279,was:350,items:['2 promo videos','8 reels','4 carousels']},
+ {id:'monthly-growth',name:'Monthly Growth',price:479,was:600,items:['4 promo videos','12 reels','8 carousels']}];
+export const PRICE_NOTE='The price may vary if your video needs custom 3D models. Send the idea and you will know the price before you order.';
+export const RULES=['2 rounds of changes are included.','Each extra round is $10.','Payment is upfront.','Ad spend is not included.'];
+export const STEPS=[['Press order','WhatsApp opens with your package already written in the message.'],['Tell us about your business','Send your logo, photos, links or just a rough idea.'],['We make it','You get finished files, ready to post.']];
 export const FAQ=[
  ['How do I order a video?','Fill in the short form on this page and press the button. WhatsApp opens with your message written, and you press send. We talk about the details there.'],
- ['How much does a video cost?','It depends on the length, the look and how much has to be built. Send the idea on WhatsApp and you get a price for that exact video.'],
+ ['How much does a video cost?','A promo video of 30 seconds to 1 minute is $45, a 15 second reel is $25 and five reels are $99. The price may vary if your video needs custom 3D models, so send the idea on WhatsApp and you will know the price before you order.'],
+ ['What is in the monthly plans?','Starter is $279 and has 2 promo videos, 8 reels and 4 carousels. Growth is $479 and has 4 promo videos, 12 reels and 8 carousels. Both cost about 20% less than buying the same things one by one.'],
+ ['Can I ask for changes?','Yes. 2 rounds of changes are included in the price. Each extra round is $10.'],
+ ['When do I pay?','Payment is upfront, before the work starts. If you run the video as an ad, the money you spend on ads is not included.'],
+ ['Do you make Instagram carousels?','Yes. A carousel has 7 slides, made for your business, and costs $15.'],
  ['Do I need to film anything?','No. Every scene can be built in 3D. If you already have footage, we can edit it too.'],
  ['Do I have to show my face?','No. None of the videos on this page show a person’s face. A voice, captions or sound can carry the story.'],
  ['What format do I get?','Vertical 1080 × 1920 video for Reels, Shorts and TikTok. We have also delivered 4K at 60 frames a second. If you need another shape, say so in your message.'],
