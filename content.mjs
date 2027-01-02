@@ -1,5 +1,5 @@
 // every word and fact on the site. change text here, then run: npm run build
-export const SITE={url:'https://brainglitch.concordleads.cloud',name:'Brain Glitch',phone:'8801887522849',phoneText:'+880 1887-522849',ig:'https://www.instagram.com/glitchywiki/',fb:'https://www.facebook.com/profile.php?id=61568968528855',yt:'https://www.youtube.com/@brainisglitching',date:'2026-12-30',
+export const SITE={url:'https://brainglitch.concordleads.cloud',name:'Brain Glitch',phone:'8801887522849',phoneText:'+880 1887-522849',ig:'https://www.instagram.com/brainglitch.studio/',fb:'https://www.facebook.com/profile.php?id=61568968528855',yt:'https://www.youtube.com/@brainisglitching',date:'2026-12-30',
  title:'Brain Glitch | 3D animation and video editing for Reels and Shorts',
  desc:'Brain Glitch makes realistic 3D animation, first-person films, seamless loops and beat-synced video edits for Reels, Shorts and TikTok. Send your idea on WhatsApp.'};
 export const FILMS=[
